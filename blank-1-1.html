@@ -1759,70 +1759,86 @@ button{font:inherit}
 }
 </style>
 
-<style id="gift-navigation">
-.gift-nav{position:fixed;top:max(12px, env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:30;display:flex;align-items:center;gap:8px}
-.gift-nav__toggle,.gift-menu__close{color:#f7e9cc;background:#19140f;border:1px solid #b99b65;cursor:pointer}
-.gift-nav__toggle{display:flex;align-items:center;justify-content:center;gap:10px;border-radius:4px;padding:10px 13px;min-height:48px;font-size:11px;letter-spacing:.13em;box-shadow:0 2px 14px #0004}
-.gift-nav__bars{display:block;width:20px;height:14px;border-block:1.5px solid currentColor;position:relative}
-.gift-nav__bars::after{content:"";position:absolute;top:50%;left:0;right:0;border-top:1.5px solid currentColor;transform:translateY(-50%)}
-.gift-nav__desktop{display:none}
-@media(min-width:1050px){.gift-nav__desktop{display:flex;align-items:center;gap:20px;padding:12px 18px;background:#19140ff2;color:#f7e9cc;border:1px solid #b99b65;border-radius:4px;font-size:12px}}
-.gift-menu{position:fixed;inset:0 0 0 auto;margin:0;max-width:100%;width:min(400px,100%);height:100%;max-height:100%;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));border:0;border-left:1px solid #b99b65;background:#15110e;color:#fff;overflow:auto;overscroll-behavior:contain}
-.gift-menu::backdrop{background:#0009}
-.gift-menu__head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.gift-menu__head h2{font:400 26px var(--en);letter-spacing:.15em;color:#e4c778}
-.gift-menu__close{font-size:26px;line-height:1;width:44px;height:44px;border-radius:4px}
-.gift-menu__links,.gift-menu__local{display:grid}
-.gift-menu__links a,.gift-menu__local a{padding:11px 4px;border-bottom:1px solid #ffffff22;min-height:44px;font-size:14px}
-.gift-menu__local{margin-top:20px;color:#e4c778}
-.gift-menu a:hover,.gift-nav a:hover,.footer__nav a:hover{color:#f5cb5c}
-.gift-nav :focus-visible,.gift-menu :focus-visible,.gift-fixed :focus-visible{outline:2px solid #e4c778;outline-offset:3px}
-body:has(.gift-menu[open]){overflow:hidden}
-#gift-purchase{scroll-margin-top:72px}
 
-.gift-fixed{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:20;display:flex;background:#16120eef;color:#fff;border:1px solid #b99b65;border-radius:8px;overflow:hidden;box-shadow:0 4px 20px #0005}
-.gift-fixed a{display:flex;min-height:54px;align-items:center;justify-content:center;gap:7px;padding:10px 14px;font-size:12px;font-weight:500;white-space:nowrap}
-.gift-fixed a+a{border-left:1px solid #ffffff30}
-.gift-fixed a span{font-weight:600;color:#e4c778}
-.gift-fixed a:nth-child(2) span{color:#72e7a4;font-size:10px}
-.gift-fixed a:hover{background:#3c3021}
-.gift-fixed a:focus-visible{outline-offset:-3px}
-.footer{padding-bottom:96px}
+<style id="gift-navigation">
+:root{--official-bar-width:4.6875vw;--official-icon:2.73438vw;--official-menu-font:clamp(12px,1.33vw,24px)}
+.gift-nav{position:fixed;top:max(18px, env(safe-area-inset-top));right:5.25vw;z-index:30}
+.gift-nav__toggle{border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0;min-height:60px;min-width:60px;color:#fff;filter:drop-shadow(0 1px 2px #0003)}
+.gift-nav__bars{display:block;position:relative;width:48px;height:28px;border-block:2.5px solid currentColor}
+.gift-nav__bars::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:2.5px solid currentColor;transform:translateY(-50%)}
+.gift-menu{position:fixed;inset:0 0 0 auto;margin:0;max-width:100%;width:50%;height:100%;max-height:100%;border:0;background:rgba(0,0,0,.79);color:#fff;overflow:auto;overscroll-behavior:contain;box-sizing:border-box}
+.gift-menu::backdrop{background:transparent}
+.gift-menu__inner{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:50px 20px;gap:clamp(20px,5.2vh,60px);font-family:var(--serif)}
+.gift-menu__links,.gift-menu__local{display:grid;text-align:center}
+.gift-menu__links a{font-size:var(--official-menu-font);line-height:1.6;padding:9px 5px;font-weight:400}
+.gift-menu__local{gap:24px;font-size:clamp(13px,1.25vw,21px);letter-spacing:.12em;line-height:1.4;text-decoration:underline}
+.gift-menu__local a:first-child{color:#d6b353}
+.gift-menu__local a:last-child{color:#d9b0dd}
+.gift-menu__close{position:absolute;top:18%;right:5.2%;width:44px;height:44px;border:0;background:transparent;color:#fff;font-size:29px;font-weight:300;cursor:pointer;z-index:1}
+.gift-menu__links a:hover{color:#999}
+.gift-nav :focus-visible,.gift-menu :focus-visible,.official-shortcuts :focus-visible{outline:2px solid #fff;outline-offset:-2px}
+body:has(.gift-menu[open]){overflow:hidden}
+.official-shortcuts{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:20;width:var(--official-bar-width);border-radius:10px 0 0 10px;overflow:hidden}
+.official-shortcuts__social{background:rgba(255,255,255,.23);backdrop-filter:blur(12px);display:flex;flex-direction:column;align-items:center;padding:1.15vw 0}
+.official-shortcuts__social a{position:relative;display:grid;place-items:center;width:62.5%;min-height:4.7vw;padding:0 0 0;transition:opacity .2s}
+.official-shortcuts__social a+a::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.60)}
+.official-shortcuts__social img{display:block;width:var(--official-icon);height:var(--official-icon);object-fit:contain}
+.official-shortcuts__social a:nth-child(3) img,.official-shortcuts__social a:nth-child(4) img{width:3.125vw;height:3.125vw}
+.official-shortcuts__gift{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#4b4b4b;color:#f5cb5c;min-height:7.03vw;padding:.45vw .15vw .7vw;text-align:center;line-height:1.5;font-family:var(--sans);font-size:clamp(9px,.94vw,15px);text-decoration:underline}
+.official-shortcuts__gift img{width:2.75vw;height:2.75vw;object-fit:contain;margin-bottom:.3vw}
+.official-shortcuts a:hover{opacity:.72}
+@media(min-width:641px) and (max-width:1000px){
+  :root{--official-bar-width:7.8125vw;--official-icon:4.557vw}
+  .official-shortcuts__social{padding:3.1vw 0}
+  .official-shortcuts__social a{min-height:7.4vw}
+  .official-shortcuts__social a:nth-child(3) img,.official-shortcuts__social a:nth-child(4) img{width:4.557vw;height:4.557vw}
+  .official-shortcuts__gift{min-height:11.72vw;font-size:1.56vw}
+  .official-shortcuts__gift img{width:4.6vw;height:4.6vw}
+}
+@media(max-height:600px) and (min-width:641px){
+  .official-shortcuts{max-height:90vh;overflow:auto}
+  .official-shortcuts__social{padding:6px 0}
+  .official-shortcuts__social a{min-height:47px}
+  .official-shortcuts__gift{min-height:65px}
+}
 @media(max-width:640px){
-  .gift-expiry{display:none}
-  .gift-fixed{inset:auto 0 0;max-width:none;border-radius:0;border-width:1px 0 0;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-  .gift-fixed a{flex:1;min-width:0;min-height:62px;flex-direction:column;gap:2px;padding:6px 3px;font-size:clamp(10px,3vw,12px)}
-  .gift-fixed a span{font-size:16px;line-height:1.2}
-  .gift-fixed a:nth-child(2) span{font-size:12px}
-  .footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  .gift-nav{right:max(17px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top))}
+  .gift-nav__toggle{min-width:48px;min-height:48px}
+  .gift-nav__bars{width:36px;height:22px;border-width:2px}
+  .gift-nav__bars::after{border-width:2px}
+  .gift-menu{width:100%}
+  .gift-menu__inner{gap:25px;padding:65px 16px 30px}
+  .gift-menu__links a{font-size:16px;padding:6px 0}
+  .gift-menu__close{top:12px;right:12px}
+  .official-shortcuts{width:100%;top:auto;bottom:0;transform:none;display:flex;flex-direction:row-reverse;justify-content:center;align-items:stretch;overflow:visible;border-radius:0;background:transparent;padding-bottom:env(safe-area-inset-bottom)}
+  .official-shortcuts__social{flex-direction:row;justify-content:space-evenly;flex:1;max-width:70%;padding:4px 5px;border-radius:0 10px 0 0;background:rgba(235,230,218,.8)}
+  .official-shortcuts__social a{width:25%;min-height:47px}
+  .official-shortcuts__social a+a::before{top:8px;bottom:8px;left:0;right:auto;width:1px;height:auto}
+  .official-shortcuts__social img,.official-shortcuts__social a:nth-child(3) img,.official-shortcuts__social a:nth-child(4) img{width:31px;height:31px}
+  .official-shortcuts__gift{width:27%;min-height:55px;display:flex;flex-direction:row;gap:4px;padding:4px;border-radius:10px 0 0 0;font-size:10px}
+  .official-shortcuts__gift img{width:35px;height:35px;margin:0}
+  .gift-expiry{bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+  .footer{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+  html{scroll-padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
 }
 </style>
 </head>
 <body>
 
-<div class="gift-nav" aria-label="サイトメニュー">
-  <button class="gift-nav__toggle" id="gift-menu-toggle" type="button" aria-haspopup="dialog" aria-controls="gift-menu" aria-expanded="false">
-    <span class="gift-nav__bars" aria-hidden="true"></span><span>MENU</span>
-  </button>
+
+<div class="gift-nav">
+  <button class="gift-nav__toggle" id="gift-menu-toggle" type="button" aria-label="メニュー" aria-haspopup="dialog" aria-controls="gift-menu" aria-expanded="false"><span class="gift-nav__bars" aria-hidden="true"></span></button>
 </div>
-<dialog class="gift-menu" id="gift-menu" aria-labelledby="gift-menu-heading">
-  <div class="gift-menu__head">
-    <h2 id="gift-menu-heading">MENU</h2>
-    <button class="gift-menu__close" type="button" aria-label="メニューを閉じる">×</button>
-  </div>
-  <nav class="gift-menu__links" aria-label="公式サイトのメニュー">
-    <a href="https://www.totonoiplus.jp/">Home</a><a href="https://www.totonoiplus.jp/sauna">Sauna</a><a href="https://www.totonoiplus.jp/coworking">Co-working Space</a><a href="https://www.totonoiplus.jp/rentaloffice">Rental Office</a><a href="https://www.totonoiplus.jp/forcorporations">法人様向け</a><a href="https://www.totonoiplus.jp/news">News</a><a href="https://www.totonoiplus.jp/recruit">Recruit</a><a href="https://www.totonoiplus.jp/faq">Q &amp; A</a><a href="https://www.totonoiplus.jp/about">Company</a><a href="https://www.totonoiplus.jp/contact">Contact</a><a href="https://www.totonoiplus.jp/privacypolicy">Privacy Policy</a>
-  </nav>
-  <div class="gift-menu__local">
-    <a href="#price">ギフトカードの料金</a>
-    <a href="#gift-purchase">ご購入のご相談</a>
+<dialog class="gift-menu" id="gift-menu" aria-label="サイトナビゲーション">
+  <button class="gift-menu__close" type="button" aria-label="メニューを閉じる">×</button>
+  <div class="gift-menu__inner">
+    <nav class="gift-menu__links" aria-label="公式サイトのメニュー"><a href="https://www.totonoiplus.jp/">Home</a><a href="https://www.totonoiplus.jp/sauna">Sauna</a><a href="https://www.totonoiplus.jp/coworking">Co-working Space</a><a href="https://www.totonoiplus.jp/rentaloffice">Rental Office</a><a href="https://www.totonoiplus.jp/forcorporations">法人様向け</a><a href="https://www.totonoiplus.jp/news">News</a><a href="https://www.totonoiplus.jp/recruit">Recruit</a><a href="https://www.totonoiplus.jp/faq">Q &amp; A</a><a href="https://www.totonoiplus.jp/about">Company</a><a href="https://www.totonoiplus.jp/contact">Contact</a></nav>
+    <div class="gift-menu__local"><a href="https://furusapo.github.io/totonoiplus-hp/blank-1-1.html">ギフトカード・お得な回数券の<br>ご案内はこちら</a><a href="https://www.totonoiplus.jp/forcorporations">法人の皆様へ</a></div>
   </div>
 </dialog>
-
-<nav class="gift-fixed" aria-label="ギフトカードのお問い合わせと有効期限確認">
-  <a href="tel:0487834122"><span aria-hidden="true">☎</span>電話で相談</a>
-  <a href="https://lin.ee/WI1loJE" target="_blank" rel="noopener"><span aria-hidden="true">LINE</span>LINEで相談</a>
-  <a href="https://furusapo.github.io/totonoiplus-giftcard/giftcard-check.html"><span aria-hidden="true">▦</span>有効期限確認</a>
+<nav class="official-shortcuts" aria-label="公式サイトの固定メニュー">
+  <div class="official-shortcuts__social"><a aria-label="Instagram" href="https://www.instagram.com/omiya_totonoiplus/" target="_blank" rel="noopener noreferrer"><img alt="" width="144" height="144" src="https://static.wixstatic.com/media/11062b_55e4be1e75564866b6c28290f9a9d271~mv2.png/v1/fit/w_144,h_144,q_90/11062b_55e4be1e75564866b6c28290f9a9d271~mv2.png"></a><a aria-label="LINE" href="https://lin.ee/hbgRzf9" target="_blank" rel="noopener noreferrer"><img alt="" width="144" height="144" src="https://static.wixstatic.com/media/11062b_3c5437ebaf7e4aac97f4aa9116b6514a~mv2.png/v1/fit/w_144,h_144,q_90/11062b_3c5437ebaf7e4aac97f4aa9116b6514a~mv2.png"></a><a aria-label="サウナ予約" href="https://coubic.com/omytotonoiplus" target="_blank" rel="noopener noreferrer"><img alt="" width="144" height="144" src="https://static.wixstatic.com/media/ebce77_60a247d63fd545eb8a2c53c5dd702011~mv2.png/v1/fit/w_144,h_144,q_90/ebce77_60a247d63fd545eb8a2c53c5dd702011~mv2.png"></a><a aria-label="電話" href="tel:0486414122"><img alt="" width="144" height="144" src="https://static.wixstatic.com/media/ebce77_e50823cf142d4f4a884397fd5fc21352~mv2.png/v1/fit/w_144,h_144,q_90/ebce77_e50823cf142d4f4a884397fd5fc21352~mv2.png"></a></div>
+  <a class="official-shortcuts__gift" href="https://furusapo.github.io/totonoiplus-hp/blank-1-1.html" aria-label="ギフト券・回数券"><img alt="" width="144" height="144" src="https://static.wixstatic.com/media/ebce77_c9a540d03a9f4aa1aa1eeaf265829e08~mv2.png/v1/fit/w_144,h_144,q_90/ebce77_c9a540d03a9f4aa1aa1eeaf265829e08~mv2.png"><span>ギフト券<br>回数券</span></a>
 </nav>
 
 <main>
